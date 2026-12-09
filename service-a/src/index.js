@@ -4,5 +4,5 @@ const port = Number(process.env.PORT) || 3001;
 const app = createApp();
 
 app.listen(port, () => {
-  console.log(`service-a listening on port ${port}`);
+  console.log(`Service-A is listening on port ${port}`);
 });

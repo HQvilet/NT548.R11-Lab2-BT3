@@ -33,9 +33,11 @@ jobs:
             service-a:
               - "service-a/**"
               - "k8s/service-a/**"
+              - ".github/workflows/ci-cd.yml"
             service-b:
               - "service-b/**"
               - "k8s/service-b/**"
+              - ".github/workflows/ci-cd.yml"
 
   test:
     name: Test (${{ matrix.service }})
@@ -74,7 +76,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Run Trivy filesystem & misconfiguration scan
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.35.0
         with:
           scan-type: fs
           scan-ref: .
@@ -95,7 +97,7 @@ jobs:
           fetch-depth: 0
 
       - name: SonarQube Scan
-        uses: SonarSource/sonarqube-scan-action@v5
+        uses: SonarSource/sonarqube-scan-action@v6
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
@@ -136,7 +138,7 @@ jobs:
           cache-to: type=gha,mode=max,scope=${{ matrix.service }}
 
       - name: Scan Docker image with Trivy
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.35.0
         with:
           scan-type: image
           image-ref: ${{ steps.meta.outputs.sha_tag }}
